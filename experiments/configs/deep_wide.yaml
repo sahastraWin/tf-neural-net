@@ -1,0 +1,8 @@
+# Over twice the parameters and two more layers, still without regularisation.
+name: deep_wide
+hidden_units: [512, 256, 128, 64]
+learning_rate: 0.001
+batch_size: 128
+epochs: 50
+early_stopping_patience: 10
+lr_schedule: constant

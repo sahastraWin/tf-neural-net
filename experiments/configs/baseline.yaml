@@ -1,0 +1,8 @@
+# No regularisation at all. The network is free to memorise the training images.
+name: baseline
+hidden_units: [256, 128]
+learning_rate: 0.001
+batch_size: 64
+epochs: 30
+early_stopping_patience: 10
+lr_schedule: constant

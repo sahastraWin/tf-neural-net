@@ -1,0 +1,12 @@
+# Training images are moved by up to two pixels, with light regularisation and a falling rate.
+# Chosen by validation accuracy on MNIST.
+name: augmented
+hidden_units: [256, 128]
+learning_rate: 0.001
+batch_size: 64
+epochs: 50
+early_stopping_patience: 10
+lr_schedule: cosine
+dropout_rate: 0.1
+l2_lambda: 0.0001
+augmentation: true

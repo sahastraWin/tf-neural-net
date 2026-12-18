@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Overpass Variable", system-ui, sans-serif;
+  --font-heading: "Overpass Variable", system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * A hiking map. Training is a walk down to lower loss, so the colours are those
+ * a map uses for height, and magenta is the marked trail.
+ *   trail   the path that training took, and everything that can be pressed
+ *   wood    training images
+ *   river   validation images
+ *   h0..h5  height, from deep water to bare rock
+ */
+/* The sheet to draw on stays white in the dark theme, and so does the pencil on it. */
+:root {
+  --graphite: #68756c;
+  --moor: #e9eee6;
+  --card: #fafcf8;
+  --pine: #1b2a22;
+  --lichen: #56665b;
+  --trail: #b3125e;
+  --wood: #47742c;
+  --river: #22689c;
+  --ridge: #7c5230;
+  --h0: #8fbcd8;
+  --h1: #bcdcd6;
+  --h2: #cfe3b4;
+  --h3: #efe6b0;
+  --h4: #e0c08c;
+  --h5: #d9cabd;
+
+  --background: var(--moor);
+  --foreground: var(--pine);
+  --card-foreground: var(--pine);
+  --popover: #ffffff;
+  --popover-foreground: var(--pine);
+  --primary: var(--trail);
+  --primary-foreground: #ffffff;
+  --secondary: #dde5d8;
+  --secondary-foreground: var(--pine);
+  --muted: #dfe7da;
+  --muted-foreground: var(--lichen);
+  --accent: #dce6d6;
+  --accent-foreground: var(--pine);
+  --destructive: #a8321c;
+  --border: #1b2a2224;
+  --input: #1b2a2252;
+  --ring: #cf4f8c;
+  --radius: 0.375rem;
+}
+
+.dark {
+  --moor: #111915;
+  --card: #18221d;
+  --pine: #e3ebe4;
+  --lichen: #9bada1;
+  --trail: #ff7cb5;
+  --wood: #94c46c;
+  --river: #74b6e6;
+  --ridge: #c49a72;
+  --h0: #173a52;
+  --h1: #1d4a4c;
+  --h2: #2c4d31;
+  --h3: #4f4c28;
+  --h4: #5a4128;
+  --h5: #4d4139;
+
+  --popover: #212d27;
+  --primary-foreground: #2b0717;
+  --secondary: #26332c;
+  --muted: #232f29;
+  --accent: #29382f;
+  --destructive: #ef8068;
+  --border: #dcefe21f;
+  --input: #dcefe24a;
+  --ring: #d66a9c;
+}
+
+@theme inline {
+  --color-graphite: var(--graphite);
+  --color-trail: var(--trail);
+  --color-wood: var(--wood);
+  --color-river: var(--river);
+  --color-ridge: var(--ridge);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: var(--input) transparent;
+  }
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground text-sm;
+  }
+  table,
+  .figures {
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility field {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--input);
+  background: var(--popover);
+  padding-inline: 0.75rem;
+  outline: none;
+  &:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 40%, transparent);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
